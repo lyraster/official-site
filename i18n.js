@@ -429,6 +429,14 @@ export function createI18n({ onChange } = {}) {
   const metaDesc = document.querySelector('meta[name="description"]');
   const ogDesc = document.querySelector('meta[property="og:description"]');
 
+  const hasKey = (key, lang = currentLang) => {
+    const table = I18N_DICT[lang] || I18N_DICT.en;
+    return (
+      Object.prototype.hasOwnProperty.call(table, key) ||
+      Object.prototype.hasOwnProperty.call(I18N_DICT.zh, key)
+    );
+  };
+
   const t = (key, lang = currentLang) => {
     const table = I18N_DICT[lang] || I18N_DICT.en;
     return table[key] ?? I18N_DICT.zh[key] ?? '';
@@ -454,13 +462,13 @@ export function createI18n({ onChange } = {}) {
     if (ogDesc) ogDesc.setAttribute('content', t('meta.desc', safeLang));
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const val = t(el.dataset.i18n, safeLang);
-      if (val) el.textContent = val;
+      const key = el.dataset.i18n;
+      if (hasKey(key, safeLang)) el.textContent = t(key, safeLang);
     });
 
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-      const val = t(el.dataset.i18nHtml, safeLang);
-      if (val) el.innerHTML = val;
+      const key = el.dataset.i18nHtml;
+      if (hasKey(key, safeLang)) el.innerHTML = t(key, safeLang);
     });
 
     document.querySelectorAll('[data-i18n-attr]').forEach((el) => {

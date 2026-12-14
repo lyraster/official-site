@@ -1,5 +1,5 @@
 import { initHeroAstrolabe } from './hero-astrolabe.js?v=20261204-85388d';
-import { createI18n, ORBIT_STEPS_I18N } from './i18n.js?v=20261214-21c63b';
+import { createI18n, ORBIT_STEPS_I18N } from './i18n.js?v=20261215-a1e4ad';
 
 const root = document.documentElement;
 const themeToggle = document.getElementById('theme-toggle');
